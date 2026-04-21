@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Variable typography</title>
+    <link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="0"
+      height="0"
+      style="position: absolute; width: 0; height: 0; overflow: hidden"
+      aria-hidden="true"
+    >
+      <defs>
+        <filter
+          id="hero-ripple-filter"
+          x="-25%"
+          y="-25%"
+          width="150%"
+          height="150%"
+          color-interpolation-filters="sRGB"
+        >
+          <feTurbulence
+            id="hero-ripple-turbulence"
+            type="fractalNoise"
+            baseFrequency="0.01 0.012"
+            numOctaves="2"
+            seed="3"
+            result="noise"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale="16"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </defs>
+    </svg>
+
+    <video class="input-video" playsinline></video>
+    <canvas class="output-canvas" aria-hidden="true"></canvas>
+
+    <main class="ui-layer">
+      <section class="type-stage">
+        <div class="hero-text-wrap" id="hero-text-wrap">
+          <p class="hero-text" id="hero-text">Hello.</p>
+        </div>
+      </section>
+      <section class="metrics" id="metrics" aria-live="polite"></section>
+    </main>
+    <section class="type-tab" id="type-tab" aria-hidden="true">
+      <label class="type-tab-label" for="type-input">Text</label>
+      <input id="type-input" class="type-input" type="text" value="Hello." maxlength="80" />
+    </section>
+
+    <button
+      id="type-button"
+      class="glass-button"
+      aria-label="Type control"
+      onclick="window.__toggleTypeTab && window.__toggleTypeTab()"
+      style="
+        position: fixed;
+        right: 24px;
+        top: 24px;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        background: rgba(38, 42, 47, 0.45);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 24px rgba(0, 0, 0, 0.28);
+        display: grid;
+        place-items: center;
+        padding: 0;
+        appearance: none;
+        -webkit-appearance: none;
+        z-index: 9999;
+      "
+      type="button"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M4 7V4H20V7"
+          stroke="#D9D9D9"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M9 20H15"
+          stroke="#D9D9D9"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M12 4V20"
+          stroke="#D9D9D9"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+
+    <script src="https://unpkg.com/splitting/dist/splitting.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="smile-capture.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <script src="mic-font.js"></script>
+    <script src="script.js"></script>
+    <script src="sine-p5.js"></script>
+  </body>
+</html>
